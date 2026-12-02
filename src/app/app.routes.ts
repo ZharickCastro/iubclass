@@ -18,6 +18,8 @@ export const routes: Routes = [
   { path: 's05', component: S05 }, // ejemplos de la sesión S05
   { path: 's06', component: S06 }, // ejemplos de la sesión S06
   { path: 'taller02', component: InventarioTaller02 },
+  // T09 · Mercado: CRUD contra dummyjson, cargado con loadChildren (carga diferida).
+  { path: 'mercado', loadChildren: () => import('./taller09/mercado.routes') },
   { path: 'acerca', component: Acerca },
   { path: '**', redirectTo: 'tablero' }, // cualquier otra URL vuelve al tablero
 ];
