@@ -4,7 +4,8 @@ import localeEsCo from '@angular/common/locales/es-CO';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { provideClientHydration } from '@angular/platform-browser';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { sesionExpiradaInterceptor, tokenInterceptor } from './taller10/token.interceptor';
 
 // S03 · Configuración regional es-CO (diapositiva 21).
 // registerLocaleData carga los datos de formato de Colombia; LOCALE_ID los
@@ -20,6 +21,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes), provideClientHydration(),
     { provide: LOCALE_ID, useValue: 'es-CO' },
     // T09 · HttpClient para toda la app (fetch ya es el valor por defecto, sin withFetch).
-    provideHttpClient(),
+    // T10 · 4. Interceptores funcionales: el token y el manejo del 401.
+    provideHttpClient(withInterceptors([tokenInterceptor, sesionExpiradaInterceptor])),
   ]
 };
